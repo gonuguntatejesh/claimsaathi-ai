@@ -1,1 +1,22 @@
-{}
+{
+  "app_title": "ClaimSaathi AI",
+  "headline": "Understand your insurance claim before you submit it",
+  "how_it_works": "How it works",
+  "upload": "Upload",
+  "analyse": "Analyse",
+  "get_plan": "Get your plan",
+  "insurance_categories": "Insurance categories",
+  "available": "Available",
+  "coming_soon": "Coming soon",
+  "disclaimer": "This is guidance, not a decision. The insurer makes the final decision.",
+  "intake_heading": "Start your health insurance claim",
+  "continue": "Continue",
+  "upload_heading": "Upload your documents",
+  "analyse_button": "Analyse documents",
+  "cat_health": "Health Insurance",
+  "cat_motor": "Motor Insurance",
+  "cat_life": "Life Insurance",
+  "cat_travel": "Travel Insurance",
+  "cat_crop": "Crop Insurance",
+  "cat_home": "Home / Property Insurance"
+}

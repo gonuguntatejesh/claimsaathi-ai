@@ -1,1 +1,23 @@
-{}
+{
+  "_note": "draft, needs native-speaker review",
+  "app_title": "क्लेमसाथी AI",
+  "headline": "जमा करने से पहले अपना बीमा क्लेम समझें",
+  "how_it_works": "यह कैसे काम करता है",
+  "upload": "अपलोड करें",
+  "analyse": "जाँच करें",
+  "get_plan": "अपनी योजना पाएँ",
+  "insurance_categories": "बीमा श्रेणियाँ",
+  "available": "उपलब्ध",
+  "coming_soon": "जल्द आ रहा है",
+  "disclaimer": "यह केवल मार्गदर्शन है, अंतिम निर्णय नहीं। अंतिम निर्णय बीमा कंपनी का होता है।",
+  "intake_heading": "अपना स्वास्थ्य बीमा क्लेम शुरू करें",
+  "continue": "आगे बढ़ें",
+  "upload_heading": "अपने दस्तावेज़ अपलोड करें",
+  "analyse_button": "दस्तावेज़ों की जाँच करें",
+  "cat_health": "स्वास्थ्य बीमा",
+  "cat_motor": "मोटर बीमा",
+  "cat_life": "जीवन बीमा",
+  "cat_travel": "यात्रा बीमा",
+  "cat_crop": "फसल बीमा",
+  "cat_home": "घर / संपत्ति बीमा"
+}

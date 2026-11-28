@@ -1,4 +1,12 @@
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import streamlit as st
+from app.components.language import language_selector, t
 
 # ---------- Page config ----------
 st.set_page_config(
@@ -6,6 +14,9 @@ st.set_page_config(
     page_icon="🛡️",
     layout="wide",
 )
+
+# ---------- Language selector ----------
+language_selector()
 
 # ---------- Global CSS ----------
 st.markdown("""
@@ -116,81 +127,81 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------- Hero section ----------
-st.markdown("""
+st.markdown(f"""
 <div class="hero">
-    <h1>🛡️ ClaimSaathi AI</h1>
-    <p class="headline">Understand your insurance claim before you submit it</p>
+    <h1>🛡️ {t("app_title")}</h1>
+    <p class="headline">{t("headline")}</p>
     <p class="subtext">
         Upload your documents, get a plain-language analysis of what is covered,
-        what is missing, and what to do next — in English, Hindi, or Tamil.
+        what is missing, and what to do next — in English, Hindi, Tamil, or Telugu.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
 # ---------- How it works ----------
-st.markdown("### How it works")
+st.markdown(f"### {t('how_it_works')}")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.markdown("""
+    st.markdown(f"""
     <div class="step-card">
         <div class="step-number">1</div>
-        <h3>Upload</h3>
+        <h3>{t("upload")}</h3>
         <p>Upload your insurance policy, hospital bills, or claim documents.</p>
     </div>
     """, unsafe_allow_html=True)
 
 with col2:
-    st.markdown("""
+    st.markdown(f"""
     <div class="step-card">
         <div class="step-number">2</div>
-        <h3>Analyse</h3>
+        <h3>{t("analyse")}</h3>
         <p>AI reads your documents and checks them against claim requirements.</p>
     </div>
     """, unsafe_allow_html=True)
 
 with col3:
-    st.markdown("""
+    st.markdown(f"""
     <div class="step-card">
         <div class="step-number">3</div>
-        <h3>Get your plan</h3>
+        <h3>{t("get_plan")}</h3>
         <p>See what is covered, what is missing, and get a step-by-step action plan.</p>
     </div>
     """, unsafe_allow_html=True)
 
 # ---------- Insurance categories ----------
-st.markdown("### Insurance categories")
+st.markdown(f"### {t('insurance_categories')}")
 
 # Row 1
 r1c1, r1c2, r1c3 = st.columns(3)
 
 with r1c1:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card active">
         <div class="cat-icon">🏥</div>
-        <h4>Health Insurance</h4>
-        <span class="cat-badge-active">Available</span>
+        <h4>{t("cat_health")}</h4>
+        <span class="cat-badge-active">{t("available")}</span>
     </div>
     """, unsafe_allow_html=True)
     if st.button("Start Health Claim →", use_container_width=True):
         st.switch_page("pages/1_Intake.py")
 
 with r1c2:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card muted">
         <div class="cat-icon">🚗</div>
-        <h4>Motor Insurance</h4>
-        <span class="cat-badge-soon">Coming Soon</span>
+        <h4>{t("cat_motor")}</h4>
+        <span class="cat-badge-soon">{t("coming_soon")}</span>
     </div>
     """, unsafe_allow_html=True)
 
 with r1c3:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card muted">
         <div class="cat-icon">🧬</div>
-        <h4>Life Insurance</h4>
-        <span class="cat-badge-soon">Coming Soon</span>
+        <h4>{t("cat_life")}</h4>
+        <span class="cat-badge-soon">{t("coming_soon")}</span>
     </div>
     """, unsafe_allow_html=True)
 
@@ -198,36 +209,35 @@ with r1c3:
 r2c1, r2c2, r2c3 = st.columns(3)
 
 with r2c1:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card muted">
         <div class="cat-icon">✈️</div>
-        <h4>Travel Insurance</h4>
-        <span class="cat-badge-soon">Coming Soon</span>
+        <h4>{t("cat_travel")}</h4>
+        <span class="cat-badge-soon">{t("coming_soon")}</span>
     </div>
     """, unsafe_allow_html=True)
 
 with r2c2:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card muted">
         <div class="cat-icon">🌾</div>
-        <h4>Crop Insurance</h4>
-        <span class="cat-badge-soon">Coming Soon</span>
+        <h4>{t("cat_crop")}</h4>
+        <span class="cat-badge-soon">{t("coming_soon")}</span>
     </div>
     """, unsafe_allow_html=True)
 
 with r2c3:
-    st.markdown("""
+    st.markdown(f"""
     <div class="cat-card muted">
         <div class="cat-icon">🏠</div>
-        <h4>Home / Property Insurance</h4>
-        <span class="cat-badge-soon">Coming Soon</span>
+        <h4>{t("cat_home")}</h4>
+        <span class="cat-badge-soon">{t("coming_soon")}</span>
     </div>
     """, unsafe_allow_html=True)
 
 # ---------- Disclaimer ----------
-st.markdown("""
+st.markdown(f"""
 <div class="disclaimer">
-    ⚠️ <strong>Disclaimer:</strong> This is guidance, not a decision.
-    The insurer makes the final decision.
+    ⚠️ <strong>Disclaimer:</strong> {t("disclaimer")}
 </div>
 """, unsafe_allow_html=True)

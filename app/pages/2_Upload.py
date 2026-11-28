@@ -1,4 +1,12 @@
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = str(Path(__file__).resolve().parents[2])
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import streamlit as st
+from app.components.language import language_selector, t
 from core.documents.chunker import chunk_pages
 from core.documents.pdf_reader import extract_pages
 
@@ -9,8 +17,11 @@ st.set_page_config(
     layout="wide",
 )
 
+# ---------- Language selector ----------
+language_selector()
+
 # ---------- Header ----------
-st.title("📄 Upload your documents")
+st.title(f"📄 {t('upload_heading')}")
 st.write(
     "Your files are used only to analyse your claim. "
     "They are not saved or sent anywhere. AI can make mistakes."
@@ -42,7 +53,8 @@ if uploaded_files:
     st.divider()
     st.markdown("### Your uploaded files")
 
-    # Keep track of chosen labels so we can list them below
+    # Keep track of chosen labels in session_state (no file contents saved to disk)
+    saved_labels = st.session_state.get("upload_labels", {})
     file_labels = {}
 
     for i, file in enumerate(uploaded_files):
@@ -54,10 +66,13 @@ if uploaded_files:
             st.markdown(f"**{file.name}** — {size_kb} KB")
 
         # Dropdown to pick document type
+        default_label = saved_labels.get(file.name, DOC_TYPES[0])
+        default_index = DOC_TYPES.index(default_label) if default_label in DOC_TYPES else 0
         with col_type:
             label = st.selectbox(
                 "Document type",
                 options=DOC_TYPES,
+                index=default_index,
                 key=f"doc_type_{file.name}_{i}",
                 label_visibility="collapsed",
             )
@@ -102,6 +117,9 @@ if uploaded_files:
         elif file.name.lower().endswith((".jpg", ".jpeg", ".png")):
             st.caption("🖼️ Image file — image analysis comes in a later phase.")
 
+    # Save file name -> document type mapping in session_state
+    st.session_state["upload_labels"] = file_labels
+
     # ---------- Summary ----------
     st.divider()
     st.markdown("### Summary")
@@ -110,7 +128,7 @@ if uploaded_files:
 
     # ---------- Analyse button ----------
     st.divider()
-    if st.button("Analyse documents →", type="primary", use_container_width=True):
+    if st.button(f"{t('analyse_button')} →", type="primary", use_container_width=True):
         st.info("📊 Analysis coming in the next phase.")
 
 else:
