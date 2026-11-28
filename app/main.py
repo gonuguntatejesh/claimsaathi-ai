@@ -173,6 +173,8 @@ with r1c1:
         <span class="cat-badge-active">Available</span>
     </div>
     """, unsafe_allow_html=True)
+    if st.button("Start Health Claim →", use_container_width=True):
+        st.switch_page("pages/1_Intake.py")
 
 with r1c2:
     st.markdown("""
