@@ -6,22 +6,22 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 import streamlit as st
-from app.components.language import language_selector
+from app.components.language import language_selector, t
 
 st.set_page_config(
-    page_title="Ask — ClaimSaathi AI",
+    page_title=f"{t('ask_heading')} — {t('app_title')}",
     page_icon="💬",
     layout="wide",
 )
 
 language_selector()
 
-st.title("💬 Ask ClaimSaathi")
-st.info("Coming in a later phase.")
+st.title(f"💬 {t('ask_heading')}")
+st.info(t("coming_later_phase"))
 
 st.text_input(
-    "Ask a question about your claim",
+    t("ask_input_label"),
     disabled=True,
-    placeholder="Coming in a later phase...",
+    placeholder=t("coming_later_phase"),
 )
-st.button("🎙️ Voice (coming soon)", disabled=True)
+st.button(f"🎙️ {t('voice_coming_soon')}", disabled=True)

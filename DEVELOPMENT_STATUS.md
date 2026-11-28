@@ -15,13 +15,15 @@
 | 2 | Homepage: hero banner, "How it works", 6 category cards, disclaimer | ✅ Done | ✅ Yes |
 | 2 | Health card opens intake page (policyholder, claim type, language form) | ✅ Done | ✅ Yes |
 | 2 | Upload page: multi-file uploader, document type labels, summary (interface only, nothing saved) | ✅ Done | ✅ Yes |
+| 2 | Language switcher (EN/HI/TA/TE), `app/components/language.py` (`t(key)`), i18n JSON files, session memory for intake & upload labels, placeholder pages (Analysis, Readiness, Ask with disabled mic button, Action Plan), full translation of visible text | ✅ Done | ✅ Yes |
 | 3 | `core/documents/pdf_reader.py` (`extract_pages`) and PDF text preview on Upload page | ✅ Done | ✅ Yes (1-page digital PDF) |
 | 3 | `core/documents/chunker.py` (`chunk_pages`, ~800 chars, ~100 overlap) and chunk preview on Upload page | ✅ Done | ✅ Yes (1-page digital PDF) |
+| 3 | Fix: `sys.path` so the Upload page can import from `core/` | ✅ Done | ✅ Yes |
 | 3 | `requirements.txt`: `streamlit`, `pymupdf` | ✅ Done | ✅ Yes |
 
 **Phase 1: ✅ Complete**
-**Phase 2: 🔧 About 70% complete**
-**Phase 3: 🔧 About 60%, in progress**
+**Phase 2: ✅ Complete**
+**Phase 3: 🔧 About 60%**
 
 GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
@@ -30,7 +32,7 @@ GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 ## Decisions
 
 - **Frontend:** Streamlit with custom HTML/CSS. A React or HTML/CSS/JS frontend may be proposed later but needs approval first.
-- **Languages:** English, Hindi, Tamil, Telugu (te.json to be added to app/i18n/).
+- **Languages:** English, Hindi, Tamil, Telugu (`en.json`, `hi.json`, `ta.json`, `te.json` in `app/i18n/`).
 - **LLM, OCR, Speech providers:** NOT chosen yet. To be compared in the relevant phases.
 - **Architecture:** AI logic stays in `core/`, separate from the UI.
 - **Voice assistant:** Planned for Phase 6. Mic button placeholder in the UI earlier.
@@ -46,10 +48,11 @@ GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
 ## Pending Work
 
-- [ ] Test: multi-page PDF, scanned PDF (should show the no-text note), broken or password-protected PDF
-- [ ] OCR for scanned files and photos (compare options first)
-- [ ] Phase 2: Language switcher (EN / HI / TA / TE), placeholder pages, sidebar label "main" → "Home"
-- [ ] Phase 4 onwards
+- [ ] Native-speaker review of Hindi and Tamil text (Telugu to be reviewed by Tejesh)
+- [ ] Tests: multi-page PDF, scanned PDF, broken or password-protected PDF
+- [ ] OCR for scans and photos (compare options first)
+- [ ] Sidebar label "main" → "Home"
+- [ ] Phase 4: Compare LLM and embedding providers, get approval, then build RAG
 
 ---
 

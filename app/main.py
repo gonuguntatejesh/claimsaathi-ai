@@ -10,7 +10,7 @@ from app.components.language import language_selector, t
 
 # ---------- Page config ----------
 st.set_page_config(
-    page_title="ClaimSaathi AI",
+    page_title=t("app_title"),
     page_icon="🛡️",
     layout="wide",
 )
@@ -131,10 +131,7 @@ st.markdown(f"""
 <div class="hero">
     <h1>🛡️ {t("app_title")}</h1>
     <p class="headline">{t("headline")}</p>
-    <p class="subtext">
-        Upload your documents, get a plain-language analysis of what is covered,
-        what is missing, and what to do next — in English, Hindi, Tamil, or Telugu.
-    </p>
+    <p class="subtext">{t("hero_subtext")}</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -148,7 +145,7 @@ with col1:
     <div class="step-card">
         <div class="step-number">1</div>
         <h3>{t("upload")}</h3>
-        <p>Upload your insurance policy, hospital bills, or claim documents.</p>
+        <p>{t("step_1_desc")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -157,7 +154,7 @@ with col2:
     <div class="step-card">
         <div class="step-number">2</div>
         <h3>{t("analyse")}</h3>
-        <p>AI reads your documents and checks them against claim requirements.</p>
+        <p>{t("step_2_desc")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -166,7 +163,7 @@ with col3:
     <div class="step-card">
         <div class="step-number">3</div>
         <h3>{t("get_plan")}</h3>
-        <p>See what is covered, what is missing, and get a step-by-step action plan.</p>
+        <p>{t("step_3_desc")}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -184,7 +181,7 @@ with r1c1:
         <span class="cat-badge-active">{t("available")}</span>
     </div>
     """, unsafe_allow_html=True)
-    if st.button("Start Health Claim →", use_container_width=True):
+    if st.button(f"{t('start_health_claim')} →", use_container_width=True):
         st.switch_page("pages/1_Intake.py")
 
 with r1c2:
@@ -238,6 +235,6 @@ with r2c3:
 # ---------- Disclaimer ----------
 st.markdown(f"""
 <div class="disclaimer">
-    ⚠️ <strong>Disclaimer:</strong> {t("disclaimer")}
+    ⚠️ <strong>{t("disclaimer_label")}</strong> {t("disclaimer")}
 </div>
 """, unsafe_allow_html=True)

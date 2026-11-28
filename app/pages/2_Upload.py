@@ -12,7 +12,7 @@ from core.documents.pdf_reader import extract_pages
 
 # ---------- Page config ----------
 st.set_page_config(
-    page_title="Upload Documents — ClaimSaathi AI",
+    page_title=f"{t('upload_heading')} — {t('app_title')}",
     page_icon="📄",
     layout="wide",
 )
@@ -22,28 +22,25 @@ language_selector()
 
 # ---------- Header ----------
 st.title(f"📄 {t('upload_heading')}")
-st.write(
-    "Your files are used only to analyse your claim. "
-    "They are not saved or sent anywhere. AI can make mistakes."
-)
+st.write(t("upload_note"))
 
 st.divider()
 
-# ---------- Document type options ----------
-DOC_TYPES = [
-    "Policy",
-    "Hospital bill",
-    "Discharge summary",
-    "Doctor prescription",
-    "ID proof",
-    "Claim form",
-    "Rejection letter",
-    "Other",
+# ---------- Stable internal document type keys ----------
+DOC_TYPE_KEYS = [
+    "policy",
+    "hospital_bill",
+    "discharge_summary",
+    "doctor_prescription",
+    "id_proof",
+    "claim_form",
+    "rejection_letter",
+    "other",
 ]
 
 # ---------- File uploader ----------
 uploaded_files = st.file_uploader(
-    "Choose your files (PDF, JPG, or PNG)",
+    t("upload_choose_files"),
     type=["pdf", "jpg", "png"],
     accept_multiple_files=True,
 )
@@ -51,7 +48,7 @@ uploaded_files = st.file_uploader(
 # ---------- Label each file and show summary ----------
 if uploaded_files:
     st.divider()
-    st.markdown("### Your uploaded files")
+    st.markdown(f"### {t('upload_files_heading')}")
 
     # Keep track of chosen labels in session_state (no file contents saved to disk)
     saved_labels = st.session_state.get("upload_labels", {})
@@ -65,13 +62,14 @@ if uploaded_files:
         with col_name:
             st.markdown(f"**{file.name}** — {size_kb} KB")
 
-        # Dropdown to pick document type
-        default_label = saved_labels.get(file.name, DOC_TYPES[0])
-        default_index = DOC_TYPES.index(default_label) if default_label in DOC_TYPES else 0
+        # Dropdown to pick document type (stores stable key, displays translated label)
+        default_label = saved_labels.get(file.name, DOC_TYPE_KEYS[0])
+        default_index = DOC_TYPE_KEYS.index(default_label) if default_label in DOC_TYPE_KEYS else 0
         with col_type:
             label = st.selectbox(
-                "Document type",
-                options=DOC_TYPES,
+                t("upload_doc_type_label"),
+                options=DOC_TYPE_KEYS,
+                format_func=lambda k: t(f"doc_{k}"),
                 index=default_index,
                 key=f"doc_type_{file.name}_{i}",
                 label_visibility="collapsed",
@@ -85,54 +83,52 @@ if uploaded_files:
                 file.seek(0)  # Rewind so the file can be read again later
                 pages = extract_pages(raw_bytes)
 
-                st.markdown("#### Preview extracted text")
+                st.markdown(f"#### {t('upload_preview_text')}")
                 for page in pages:
-                    with st.expander(f"Page {page['page_number']}", expanded=False):
+                    with st.expander(f"{t('page_label')} {page['page_number']}", expanded=False):
                         if page["has_text"]:
                             st.text(page["text"])
                         else:
-                            st.info(
-                                "No text found on this page. "
-                                "It may be a scanned image (OCR comes later)."
-                            )
+                            st.info(t("upload_no_text"))
 
                 chunks = chunk_pages(pages, file.name)
-                st.write(f"**Chunks created:** {len(chunks)}")
-                with st.expander("Preview chunks", expanded=False):
+                st.write(f"**{t('upload_chunks_created')}** {len(chunks)}")
+                with st.expander(t("upload_preview_chunks"), expanded=False):
                     if chunks:
                         for chunk in chunks[:5]:
                             st.markdown(
-                                f"**Chunk {chunk['chunk_id']}** — "
-                                f"Source: `{chunk['source']}` | Page {chunk['page_number']}"
+                                f"**{t('chunk_label')} {chunk['chunk_id']}** — "
+                                f"{t('source_label')} `{chunk['source']}` | "
+                                f"{t('page_label')} {chunk['page_number']}"
                             )
                             st.text(chunk["text"])
                             st.divider()
                     else:
-                        st.info("No chunks created (no readable text found in this PDF).")
+                        st.info(t("upload_no_chunks"))
 
             except ValueError as e:
                 st.error(f"⚠️ {e}")
 
         # ----- Image files (JPG/PNG) -----
         elif file.name.lower().endswith((".jpg", ".jpeg", ".png")):
-            st.caption("🖼️ Image file — image analysis comes in a later phase.")
+            st.caption(f"🖼️ {t('upload_image_note')}")
 
-    # Save file name -> document type mapping in session_state
+    # Save file name -> stable document type key in session_state
     st.session_state["upload_labels"] = file_labels
 
     # ---------- Summary ----------
     st.divider()
-    st.markdown("### Summary")
+    st.markdown(f"### {t('upload_summary')}")
     for name, label in file_labels.items():
-        st.write(f"- **{name}** → {label}")
+        st.write(f"- **{name}** → {t(f'doc_{label}')}")
 
     # ---------- Analyse button ----------
     st.divider()
     if st.button(f"{t('analyse_button')} →", type="primary", use_container_width=True):
-        st.info("📊 Analysis coming in the next phase.")
+        st.info(f"📊 {t('upload_analyse_coming')}")
 
 else:
-    st.info("👆 Upload at least one file to continue.")
+    st.info(f"👆 {t('upload_empty_prompt')}")
 
 # ---------- Back link ----------
-st.page_link("pages/1_Intake.py", label="← Back to intake", icon="🏥")
+st.page_link("pages/1_Intake.py", label=f"← {t('back_to_intake')}", icon="🏥")
