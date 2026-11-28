@@ -24,6 +24,7 @@
 **Phase 1: ✅ Complete**
 **Phase 2: ✅ Complete**
 **Phase 3: 🔧 About 60%**
+**Phase 4: ⏳ Not started**
 
 GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
@@ -31,31 +32,46 @@ GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
 ## Decisions
 
-- **Frontend:** Streamlit with custom HTML/CSS. A React or HTML/CSS/JS frontend may be proposed later but needs approval first.
-- **Languages:** English, Hindi, Tamil, Telugu (`en.json`, `hi.json`, `ta.json`, `te.json` in `app/i18n/`).
-- **LLM, OCR, Speech providers:** NOT chosen yet. To be compared in the relevant phases.
-- **Architecture:** AI logic stays in `core/`, separate from the UI.
-- **Voice assistant:** Planned for Phase 6. Mic button placeholder in the UI earlier.
+- **Budget:** All tools must be free (Rs 0).
+- **Proposed providers (awaiting approval, not installed yet):**
+  - LLM: Gemini free tier (backup: Groq free plan)
+  - Embeddings: BGE-M3 running locally (fallback: `multilingual-e5-small`)
+- **Free-tier rule:** Use only blank or fake documents, never real personal records, because free-tier prompts may be used by the provider to improve products.
+- **Frontend:** Streamlit with custom HTML/CSS. AI logic stays in `core/`, separate from the UI.
+- **Languages:** English, Hindi, Tamil, Telugu. Voice assistant in Phase 6.
+- **Run command:** `.\.venv\Scripts\python.exe -m streamlit run app/main.py`
 
 ---
 
-## Issues
+## Open risks
 
 - Python 3.13 may cause package compatibility problems later. **Fallback:** install Python 3.12.
+- BGE-M3 needs PyTorch; not yet checked on Python 3.13. **Fallback:** Python 3.12 or `multilingual-e5-small`.
+- Free-tier limits change often; check the live limits in your own account.
+- Hindi, Tamil, and Telugu text are drafts that need native-speaker review.
 - Remember to activate `.venv` in every new terminal.
 
 ---
 
 ## Pending Work
 
-- [ ] Native-speaker review of Hindi and Tamil text (Telugu to be reviewed by Tejesh)
-- [ ] Tests: multi-page PDF, scanned PDF, broken or password-protected PDF
-- [ ] OCR for scans and photos (compare options first)
+- [ ] Approve provider choice, then get a Gemini API key and put it ONLY in `.env`
+- [ ] Test: multi-page PDF, scanned PDF, broken or password-protected PDF
+- [ ] OCR for scans and photos
 - [ ] Sidebar label "main" → "Home"
-- [ ] Phase 4: Compare LLM and embedding providers, get approval, then build RAG
+- [ ] Phase 4: embeddings, ChromaDB, Ask page with page citations
 
 ---
 
 ## Next Step
 
-Get a sample health insurance policy PDF, then Phase 4 provider comparison.
+Approve provider choice, then get a Gemini API key and put it ONLY in `.env`.
+
+---
+
+## Handoff for a new chat
+
+- **Project:** ClaimSaathi AI (multilingual AI-powered insurance claim assistance platform, starting with Health Insurance)
+- **Current phase:** Phase 2 complete, Phase 3 about 60%, Phase 4 not started
+- **How to run the app:** `.\.venv\Scripts\python.exe -m streamlit run app/main.py`
+- **Exact next step:** Approve provider choice (Gemini free tier + local BGE-M3), then get a Gemini API key and put it ONLY in `.env`.
