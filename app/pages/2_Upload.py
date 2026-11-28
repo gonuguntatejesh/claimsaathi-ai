@@ -1,4 +1,6 @@
 import streamlit as st
+from core.documents.chunker import chunk_pages
+from core.documents.pdf_reader import extract_pages
 
 # ---------- Page config ----------
 st.set_page_config(
@@ -60,6 +62,45 @@ if uploaded_files:
                 label_visibility="collapsed",
             )
             file_labels[file.name] = label
+
+        # ----- PDF text preview -----
+        if file.name.lower().endswith(".pdf"):
+            try:
+                raw_bytes = file.read()
+                file.seek(0)  # Rewind so the file can be read again later
+                pages = extract_pages(raw_bytes)
+
+                st.markdown("#### Preview extracted text")
+                for page in pages:
+                    with st.expander(f"Page {page['page_number']}", expanded=False):
+                        if page["has_text"]:
+                            st.text(page["text"])
+                        else:
+                            st.info(
+                                "No text found on this page. "
+                                "It may be a scanned image (OCR comes later)."
+                            )
+
+                chunks = chunk_pages(pages, file.name)
+                st.write(f"**Chunks created:** {len(chunks)}")
+                with st.expander("Preview chunks", expanded=False):
+                    if chunks:
+                        for chunk in chunks[:5]:
+                            st.markdown(
+                                f"**Chunk {chunk['chunk_id']}** — "
+                                f"Source: `{chunk['source']}` | Page {chunk['page_number']}"
+                            )
+                            st.text(chunk["text"])
+                            st.divider()
+                    else:
+                        st.info("No chunks created (no readable text found in this PDF).")
+
+            except ValueError as e:
+                st.error(f"⚠️ {e}")
+
+        # ----- Image files (JPG/PNG) -----
+        elif file.name.lower().endswith((".jpg", ".jpeg", ".png")):
+            st.caption("🖼️ Image file — image analysis comes in a later phase.")
 
     # ---------- Summary ----------
     st.divider()

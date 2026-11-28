@@ -15,10 +15,13 @@
 | 2 | Homepage: hero banner, "How it works", 6 category cards, disclaimer | ✅ Done | ✅ Yes |
 | 2 | Health card opens intake page (policyholder, claim type, language form) | ✅ Done | ✅ Yes |
 | 2 | Upload page: multi-file uploader, document type labels, summary (interface only, nothing saved) | ✅ Done | ✅ Yes |
+| 3 | `core/documents/pdf_reader.py` (`extract_pages`) and PDF text preview on Upload page | ✅ Done | ✅ Yes (1-page digital PDF) |
+| 3 | `core/documents/chunker.py` (`chunk_pages`, ~800 chars, ~100 overlap) and chunk preview on Upload page | ✅ Done | ✅ Yes (1-page digital PDF) |
+| 3 | `requirements.txt`: `streamlit`, `pymupdf` | ✅ Done | ✅ Yes |
 
 **Phase 1: ✅ Complete**
 **Phase 2: 🔧 About 70% complete**
-**Phase 3: ⏳ Not started**
+**Phase 3: 🔧 About 60%, in progress**
 
 GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
@@ -43,13 +46,13 @@ GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
 ## Pending Work
 
-- [ ] Phase 2: Language switcher (4 languages: EN / HI / TA / TE)
-- [ ] Phase 2: Placeholder pages
-- [ ] Phase 2: Rename sidebar label "main" → "Home"
-- [ ] Phases 3–8
+- [ ] Test: multi-page PDF, scanned PDF (should show the no-text note), broken or password-protected PDF
+- [ ] OCR for scanned files and photos (compare options first)
+- [ ] Phase 2: Language switcher (EN / HI / TA / TE), placeholder pages, sidebar label "main" → "Home"
+- [ ] Phase 4 onwards
 
 ---
 
 ## Next Step
 
-**Phase 2:** Language switcher, placeholder pages, sidebar cleanup.
+Get a sample health insurance policy PDF, then Phase 4 provider comparison.
