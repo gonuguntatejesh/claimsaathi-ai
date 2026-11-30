@@ -67,11 +67,26 @@
   "upload_empty_prompt": "Upload at least one file to continue.",
   "back_to_intake": "Back to intake",
 
+  "indexing_documents": "Indexing your documents...",
+  "extracting_from": "Extracting text from",
+  "creating_embeddings": "Creating embeddings (first run may download the model)...",
+  "storing_chunks": "Storing chunks in knowledge base...",
+  "indexing_complete": "Indexing complete!",
+  "chunks_stored": "chunks stored in knowledge base",
+  "no_text_chunks": "No text could be extracted from your files.",
+  "delete_my_data": "Delete my data",
+  "data_deleted": "All your data has been deleted from this session.",
+
   "coming_later_phase": "Coming in a later phase.",
   "analysis_heading": "Claim Analysis",
   "readiness_heading": "Claim Readiness Check",
   "ask_heading": "Ask ClaimSaathi",
   "ask_input_label": "Ask a question about your claim",
+  "ask_input_placeholder": "Ask a question about your documents...",
+  "ask_thinking": "Looking through your documents...",
+  "ask_not_found_msg": "I could not find the answer in the documents you uploaded. Try rephrasing your question or uploading more documents.",
+  "ask_sources_heading": "Sources",
+  "ask_no_docs_yet": "Please upload and analyse your documents on the Upload page first.",
   "voice_coming_soon": "Voice (coming soon)",
   "action_plan_heading": "Action Plan"
 }

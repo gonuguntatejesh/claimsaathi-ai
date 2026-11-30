@@ -24,7 +24,7 @@
 **Phase 1: ✅ Complete**
 **Phase 2: ✅ Complete**
 **Phase 3: 🔧 About 60%**
-**Phase 4: ⏳ Not started**
+**Phase 4: 🔧 Started (Gemini connection, not yet confirmed tested)**
 
 GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
@@ -55,23 +55,28 @@ GitHub: https://github.com/gonuguntatejesh/claimsaathi-ai (private)
 
 ## Pending Work
 
-- [ ] Approve provider choice, then get a Gemini API key and put it ONLY in `.env`
+- [ ] Confirm Gemini test script works
 - [ ] Test: multi-page PDF, scanned PDF, broken or password-protected PDF
 - [ ] OCR for scans and photos
 - [ ] Sidebar label "main" → "Home"
 - [ ] Phase 4: embeddings, ChromaDB, Ask page with page citations
+- [ ] Decide which build to continue (Streamlit or AI Studio)
 
 ---
 
 ## Next Step
 
-Approve provider choice, then get a Gemini API key and put it ONLY in `.env`.
+1. Confirm the Gemini test script works
+2. Report what worked and broke in the AI Studio build
+3. Decide which build to continue
 
 ---
 
 ## Handoff for a new chat
 
-- **Project:** ClaimSaathi AI (multilingual AI-powered insurance claim assistance platform, starting with Health Insurance)
-- **Current phase:** Phase 2 complete, Phase 3 about 60%, Phase 4 not started
-- **How to run the app:** `.\.venv\Scripts\python.exe -m streamlit run app/main.py`
-- **Exact next step:** Approve provider choice (Gemini free tier + local BGE-M3), then get a Gemini API key and put it ONLY in `.env`.
+- **Streamlit build:** Phase 1 complete, Phase 2 complete (4 languages, session memory, placeholder pages), Phase 3 about 60% (PDF reading and chunking done; OCR pending; multi-page, scanned and broken PDF tests pending).
+- **Phase 4 started:** Gemini API key stored in `.env` (git-ignored; key was rotated after a screenshot leak). `google-genai` and `python-dotenv` installed. `core/config.py`, `core/llm/gemini_client.py` and `scripts/test_llm.py` created but NOT confirmed tested yet.
+- **Decision:** A second build is being tried in Google AI Studio Build mode (React, Supabase with pgvector, ElevenLabs voice agent, no login, demo mode with fake documents only). Streamlit repo is kept as the safe alternative. Results of the AI Studio build: not yet known.
+- **Rules:** Free tools only; blank or fake documents only; never paste keys in chat; nothing is marked tested until I confirm.
+- **Run command:** `.\.venv\Scripts\python.exe -m streamlit run app/main.py`
+- **Next step:** (1) Confirm the Gemini test script works, (2) report what worked and broke in the AI Studio build, (3) decide which build to continue.

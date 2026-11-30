@@ -5,10 +5,13 @@ PROJECT_ROOT = str(Path(__file__).resolve().parents[2])
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+import uuid
 import streamlit as st
 from app.components.language import language_selector, t
 from core.documents.chunker import chunk_pages
 from core.documents.pdf_reader import extract_pages
+from core.rag.embedder import embed_texts
+from core.rag.vector_store import add_chunks, delete_claim
 
 # ---------- Page config ----------
 st.set_page_config(
@@ -122,10 +125,70 @@ if uploaded_files:
     for name, label in file_labels.items():
         st.write(f"- **{name}** → {t(f'doc_{label}')}")
 
-    # ---------- Analyse button ----------
+    # ---------- Analyse / Index button ----------
     st.divider()
     if st.button(f"{t('analyse_button')} →", type="primary", use_container_width=True):
-        st.info(f"📊 {t('upload_analyse_coming')}")
+        # Generate a claim_id if not already set
+        if "claim_id" not in st.session_state:
+            st.session_state["claim_id"] = "claim_" + uuid.uuid4().hex[:12]
+        claim_id = st.session_state["claim_id"]
+
+        progress = st.progress(0, text=t("indexing_documents"))
+        all_chunks = []
+        total_files = len(uploaded_files)
+
+        # Step 1: Extract and chunk all PDFs
+        for idx, file in enumerate(uploaded_files):
+            if not file.name.lower().endswith(".pdf"):
+                continue
+
+            progress.progress(
+                int((idx / total_files) * 40),
+                text=f"{t('extracting_from')} {file.name}...",
+            )
+            raw_bytes = file.read()
+            file.seek(0)
+
+            try:
+                pages = extract_pages(raw_bytes)
+                chunks = chunk_pages(pages, file.name)
+                doc_type = file_labels.get(file.name, "other")
+                for c in chunks:
+                    c["document_type"] = doc_type
+                all_chunks.extend(chunks)
+            except ValueError as e:
+                st.warning(f"⚠️ {file.name}: {e}")
+
+        if not all_chunks:
+            progress.empty()
+            st.warning(t("no_text_chunks"))
+        else:
+            # Step 2: Embed all chunks
+            progress.progress(50, text=t("creating_embeddings"))
+            texts_to_embed = [c["text"] for c in all_chunks]
+            embeddings = embed_texts(texts_to_embed)
+
+            # Step 3: Clear old chunks for this claim and store the new ones
+            progress.progress(80, text=t("storing_chunks"))
+            delete_claim(claim_id)
+            stored = add_chunks(claim_id, all_chunks, embeddings)
+
+            progress.progress(100, text=t("indexing_complete"))
+            st.success(f"✅ {t('indexing_complete')} — {stored} {t('chunks_stored')}")
+            st.session_state["indexed"] = True
+
+    # ---------- Delete my data ----------
+    if st.session_state.get("indexed"):
+        st.divider()
+        if st.button(f"🗑️ {t('delete_my_data')}", use_container_width=True):
+            claim_id = st.session_state.get("claim_id")
+            if claim_id:
+                delete_claim(claim_id)
+            st.session_state.pop("claim_id", None)
+            st.session_state.pop("indexed", None)
+            st.session_state.pop("upload_labels", None)
+            st.session_state.pop("chat_history", None)
+            st.success(t("data_deleted"))
 
 else:
     st.info(f"👆 {t('upload_empty_prompt')}")
